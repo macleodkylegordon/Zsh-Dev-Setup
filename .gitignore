@@ -1,0 +1,14 @@
+# Backups
+*.bak
+*.bak.*
+
+# Editor temporary files
+*.swp
+*~
+
+# macOS
+.DS_Store
+
+# Environment / secrets
+.env
+.env.*

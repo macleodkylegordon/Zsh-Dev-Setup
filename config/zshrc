@@ -1,0 +1,50 @@
+# -------------------------
+# Zsh History
+# -------------------------
+
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+
+setopt APPEND_HISTORY
+setopt INC_APPEND_HISTORY
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_SPACE
+
+
+# -------------------------
+# Command Autosuggestions
+# -------------------------
+
+if [ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
+    source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
+
+
+# -------------------------
+# FZF
+# -------------------------
+
+# Fuzzy Ctrl+R command-history search
+if [ -f /usr/share/doc/fzf/examples/key-bindings.zsh ]; then
+    source /usr/share/doc/fzf/examples/key-bindings.zsh
+fi
+
+# Fuzzy completion support
+if [ -f /usr/share/doc/fzf/examples/completion.zsh ]; then
+    source /usr/share/doc/fzf/examples/completion.zsh
+fi
+
+
+# -------------------------
+# Syntax Highlighting
+# Keep this near the bottom of .zshrc
+# -------------------------
+
+# Starship prompt
+eval "$(starship init zsh)"
+
+if [ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+    source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi
+
