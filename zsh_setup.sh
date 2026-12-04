@@ -4,6 +4,16 @@ set -e
 
 echo "=== Zsh Development Environment Setup ==="
 
+#---------------------------------------
+#Root check
+#---------------------------------------
+
+if [ "$EUID" -eq 0 ]; then
+    echo "ERROR: Do not run this script as root or with sudo."
+    echo "Run ./setup.sh as your normal user."
+    exit 1
+fi
+
 # ---------------------------------------
 # Environment Check
 # ---------------------------------------
